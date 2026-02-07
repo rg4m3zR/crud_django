@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!Autor: Richard Gamez
+Cedula: 21149050
+Actividad sumativa I - Programación V
+Fecha: 07/02/26>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Eliminación</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        .confirmation { background-color: #fff3cd; padding: 20px; border: 1px solid #ffeaa7; border-radius: 5px; margin: 20px 0; }
+        .btn { padding: 10px 15px; text-decoration: none; border-radius: 4px; border: none; cursor: pointer; }
+        .btn-danger { background-color: #f44336; color: white; }
+        .btn-secondary { background-color: #6c757d; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Confirmar Eliminación</h1>
+    
+    <div class="confirmation">
+        <p>¿Estás seguro de que quieres eliminar el producto <strong>{{ producto.nombre }}</strong>?</p>
+        <p>Esta acción no se puede deshacer.</p>
+    </div>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a href="{% url 'producto_list' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</body>
+</html>

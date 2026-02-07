@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!Autor: Richard Gamez
+Cedula: 21149050
+Actividad sumativa I - Programación V
+Fecha: 07/02/26>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Producto</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        .form-container { max-width: 600px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        textarea { height: 100px; }
+        .btn { padding: 10px 15px; text-decoration: none; border-radius: 4px; border: none; cursor: pointer; }
+        .btn-submit { background-color: #4CAF50; color: white; }
+        .btn-back { background-color: #555; color: white; }
+        .error { color: red; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <h1>
+        {% if object %}Editar Producto{% else %}Nuevo Producto{% endif %}
+    </h1>
+    
+    <div class="form-container">
+        <form method="post">
+            {% csrf_token %}
+            
+            {% if form.errors %}
+            <div class="error">
+                Por favor, corrige los errores abajo.
+            </div>
+            {% endif %}
+            
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <div class="error">{{ field.errors }}</div>
+                {% endif %}
+                {% if field.help_text %}
+                <small>{{ field.help_text }}</small>
+                {% endif %}
+            </div>
+            {% endfor %}
+            
+            <button type="submit" class="btn btn-submit">
+                {% if object %}Actualizar{% else %}Crear{% endif %}
+            </button>
+            <a href="{% url 'producto_list' %}" class="btn btn-back">Cancelar</a>
+        </form>
+    </div>
+</body>
+</html>

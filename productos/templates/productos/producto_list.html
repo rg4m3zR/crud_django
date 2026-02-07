@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!Autor: Richard Gamez
+Cedula: 21149050
+Actividad sumativa I - Programación V
+Fecha: 07/02/26>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Productos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #417690; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .btn { padding: 8px 12px; text-decoration: none; border-radius: 4px; }
+        .btn-primary { background-color: #417690; color: white; }
+        .btn-secondary { background-color: #008CBA; color: white; }
+        .btn-danger { background-color: #f44336; color: white; }
+        .actions { display: flex; gap: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Lista de Productos</h1>
+    
+    <a href="{% url 'producto_create' %}" class="btn btn-primary">Nuevo Producto</a>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+            <tr>
+                <td>{{ producto.nombre }}</td>
+                <td>{{ producto.descripcion|truncatechars:50 }}</td>
+                <td>${{ producto.precio }}</td>
+                <td>{{ producto.stock }}</td>
+                <td class="actions">
+                    <a href="{% url 'producto_detail' producto.pk %}" class="btn btn-secondary">Ver</a>
+                    <a href="{% url 'producto_update' producto.pk %}" class="btn btn-primary">Editar</a>
+                    <a href="{% url 'producto_delete' producto.pk %}" class="btn btn-danger">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No hay productos registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
